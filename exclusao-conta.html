@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exclusão de Conta e Dados — RiderApp</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --danger: #ef4444;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      padding: 28px 16px;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+    }
+    h1 { margin-top: 0; font-size: 1.8rem; }
+    h2 {
+      margin-top: 26px;
+      font-size: 1.18rem;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    p, li { color: #cbd5e1; }
+    ol, ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    .meta { font-size: 0.9rem; color: var(--muted); margin-bottom: 20px; }
+    .box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 16px 0;
+    }
+    .warning {
+      background: rgba(239, 68, 68, 0.1);
+      border-left: 4px solid var(--danger);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--danger);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: 10px;
+    }
+    .btn:hover { opacity: 0.92; }
+    a { color: var(--accent); }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Exclusão de Conta e Dados — RiderApp</h1>
+    <div class="meta">
+      <strong>Aplicativo:</strong> RiderApp (<code>com.havoc.riderapp</code>)<br />
+      <strong>Desenvolvedor:</strong> Havoc — Alecsandre Ap. Fabiano S. Ferreira
+    </div>
+
+    <p>
+      Você tem total controle sobre a sua conta no <strong>RiderApp</strong> e pode solicitar a exclusão permanente dos seus dados diretamente pelo aplicativo ou pela web, sem precisar reinstalar o app.
+    </p>
+
+    <h2>Opção 1: Excluir diretamente pelo aplicativo (Imediato)</h2>
+    <div class="box">
+      <ol>
+        <li>Abra o aplicativo <strong>RiderApp</strong> com sua conta conectada.</li>
+        <li>Toque na aba <strong>Ajustes</strong> no menu inferior.</li>
+        <li>Role até o cartão <strong>Conta, Plano &amp; Sessão</strong>.</li>
+        <li>Toque em <strong>Excluir Conta</strong>.</li>
+        <li>Digite a palavra <code>Excluir</code> para confirmar com segurança e toque em <strong>Excluir Conta</strong>.</li>
+      </ol>
+      <p style="margin-bottom: 0;">A desativação da conta e a anonimização do seu nome e e-mail ocorrem imediatamente após a confirmação.</p>
+    </div>
+
+    <h2>Opção 2: Solicitar exclusão pela Web (Sem instalar o app)</h2>
+    <div class="box">
+      <p>
+        Caso não tenha mais o RiderApp instalado ou prefira solicitar via suporte, envie um e-mail a partir do <strong>mesmo endereço de e-mail Google</strong> utilizado no cadastro:
+      </p>
+      <a class="btn" href="mailto:alecsandrebr@gmail.com?subject=Solicita%C3%A7%C3%A3o%20de%20Exclus%C3%A3o%20de%20Conta%20-%20RiderApp&body=Ol%C3%A1%2C%0A%0ASolicito%20a%20exclus%C3%A3o%20permanente%20da%20minha%20conta%20e%20dos%20meus%20dados%20pessoais%20no%20RiderApp.%0A%0AE-mail%20da%20conta%20Google%20cadastrada%3A%20%5Bdigite%20aqui%5D%0A%0AObrigado.">
+        Solicitar Exclusão por E-mail
+      </a>
+      <p style="margin-top: 12px; margin-bottom: 0; font-size: 0.9rem; color: var(--muted);">
+        E-mail direto: <a href="mailto:alecsandrebr@gmail.com">alecsandrebr@gmail.com</a><br />
+        Prazo de atendimento: até <strong>7 dias úteis</strong> (em conformidade com a LGPD).
+      </p>
+    </div>
+
+    <h2>Quais dados são excluídos e o que pode ser mantido</h2>
+    <ul>
+      <li><strong>Excluídos / anonimizados permanentemente:</strong> seu nome de exibição, endereço de e-mail, acesso à conta no RiderApp e vínculos de perfil ativo. Dados locais no celular (metas, veículos, histórico de ofertas) são apagados ao desinstalar ou limpar os dados do aplicativo.</li>
+      <li><strong>Dados que podem ser mantidos de forma anonimizada:</strong> registros mínimos de transações de assinatura exigidos pela Google Play Store ou por obrigações legais/fiscais brasileiras (sem dados pessoais identificáveis no perfil do RiderApp).</li>
+    </ul>
+
+    <div class="warning">
+      <strong>Importante sobre assinaturas ativas:</strong> excluir sua conta no RiderApp <strong>não cancela automaticamente</strong> assinaturas recorrentes gerenciadas pela Google Play. Para evitar renovações futuras, cancele também em <em>Google Play Store &gt; Perfil &gt; Pagamentos e assinaturas &gt; Assinaturas &gt; RiderApp</em>.
+    </div>
+
+    <footer>
+      <a href="./index.html">← Voltar à Central de Privacidade</a> |
+      <a href="./privacidade.html">Política de Privacidade →</a>
+    </footer>
+  </main>
+</body>
+</html>

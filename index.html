@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RiderApp — Documentos Legais e Privacidade</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 32px 16px;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+    }
+    h1 { margin-top: 0; font-size: 1.75rem; }
+    p { color: var(--muted); }
+    .links {
+      display: grid;
+      gap: 14px;
+      margin-top: 24px;
+    }
+    a.card-link {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+    a.card-link:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .card-link strong { display: block; font-size: 1.05rem; margin-bottom: 4px; color: var(--accent); }
+    .card-link span { font-size: 0.92rem; color: var(--muted); }
+    footer {
+      margin-top: 28px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>RiderApp — Central de Privacidade</h1>
+    <p>Documentos oficiais de privacidade, transparência e gerenciamento de dados do aplicativo <strong>RiderApp</strong> (desenvolvido por <strong>Havoc</strong>).</p>
+
+    <div class="links">
+      <a class="card-link" href="./privacidade.html">
+        <strong>Política de Privacidade</strong>
+        <span>Saiba quais dados são tratados, como a API de Acessibilidade funciona localmente e quais são seus direitos pela LGPD.</span>
+      </a>
+      <a class="card-link" href="./exclusao-conta.html">
+        <strong>Exclusão de Conta e Dados</strong>
+        <span>Veja como excluir sua conta diretamente pelo aplicativo ou solicitar a remoção definitiva pela web.</span>
+      </a>
+    </div>
+
+    <footer>
+      Contato e suporte: <a href="mailto:alecsandrebr@gmail.com" style="color: var(--accent);">alecsandrebr@gmail.com</a><br />
+      © 2026 Havoc — RiderApp (<code>com.havoc.riderapp</code>)
+    </footer>
+  </main>
+</body>
+</html>
