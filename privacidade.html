@@ -84,7 +84,7 @@
     <div class="meta">
       <strong>Aplicativo:</strong> RiderApp (<code>com.havoc.riderapp</code>)<br />
       <strong>Responsável / Desenvolvedor:</strong> Havoc — Alecsandre Ap. Fabiano S. Ferreira<br />
-      <strong>Última atualização:</strong> 24 de dezembro de 2026
+      <strong>Última atualização:</strong> 29 de dezembro de 2026
     </div>
 
     <p>
@@ -92,7 +92,7 @@
     </p>
 
     <h2>1. Dados que Coletamos e Enviamos para Servidores</h2>
-    <p>O RiderApp coleta apenas o mínimo estritamente necessário para autenticação, gerenciamento de conta e validação de assinatura:</p>
+    <p>O RiderApp coleta apenas o mínimo estritamente necessário para autenticação, sincronização da conta entre aparelhos, validação de assinatura, prevenção a fraudes e suporte ao usuário:</p>
     <table>
       <thead>
         <tr>
@@ -106,24 +106,30 @@
         <tr>
           <td>Informações pessoais</td>
           <td>Nome de exibição e endereço de e-mail</td>
-          <td>Autenticação via Conta Google, identificação do perfil, suporte e resgate de códigos promocionais.</td>
+          <td>Autenticação via Conta Google, identificação do perfil, suporte, programa opcional de indicação e resgate de códigos promocionais.</td>
           <td>Google Sign-In, Supabase Auth/Database e RevenueCat</td>
         </tr>
         <tr>
-          <td>Identificadores de conta</td>
-          <td>ID único de usuário (UUID)</td>
-          <td>Vincular sua assinatura ativa à sua conta entre dispositivos.</td>
+          <td>Identificadores de conta e dispositivo</td>
+          <td>ID único de usuário (UUID), modelo/versão Android do aparelho e identificador criptográfico irreversível (hash SHA-256) do dispositivo</td>
+          <td>Vincular sua assinatura à conta, proteger contra acessos indevidos e prevenir reutilização abusiva de períodos de avaliação gratuita e cupons no mesmo aparelho físico (o RiderApp <strong>não</strong> coleta endereço MAC real de Wi-Fi ou Bluetooth).</td>
           <td>Supabase e RevenueCat</td>
         </tr>
         <tr>
-          <td>Informações financeiras</td>
-          <td>Status e histórico de assinaturas/compras no app</td>
-          <td>Liberar e manter o acesso aos recursos Premium. O RiderApp <strong>não</strong> tem acesso a números de cartão de crédito ou dados bancários; pagamentos são processados exclusivamente pela Google Play.</td>
-          <td>Google Play Billing e RevenueCat</td>
+          <td>Informações financeiras e promocionais</td>
+          <td>Status do plano, histórico resumido de eventos de assinatura (compras, renovações, cancelamentos e estornos informados pela loja) e histórico de vouchers aplicados</td>
+          <td>Liberar e manter o acesso aos recursos Premium e prestar suporte administrativo. O RiderApp <strong>não</strong> tem acesso a números de cartão de crédito ou dados bancários; pagamentos são processados exclusivamente pela Google Play.</td>
+          <td>Google Play Billing, RevenueCat e Supabase Database</td>
+        </tr>
+        <tr>
+          <td>Configurações sincronizadas da conta</td>
+          <td>Veículos cadastrados na Garagem (tipo, apelido, modelo, placa opcional, consumo e metas financeiras) e preferências operacionais do assistente</td>
+          <td>Permitir backup automático e migração transparente das suas metas e veículos quando você trocar de aparelho celular.</td>
+          <td>Supabase Database</td>
         </tr>
         <tr>
           <td>Feedback e diagnóstico (opcional)</td>
-          <td>Mensagens de sugestão/problema enviadas voluntariamente e, se autorizado pelo usuário, modelo do aparelho e versão do Android</td>
+          <td>Mensagens de sugestão/problema enviadas voluntariamente e, quando aplicável, versão do app, modelo do aparelho e versão do Android</td>
           <td>Receber sugestões de melhorias e diagnosticar eventuais falhas técnicas reportadas pelo motorista.</td>
           <td>Supabase Database</td>
         </tr>
@@ -132,12 +138,12 @@
     <p><strong>Não exibimos anúncios de terceiros</strong> e <strong>não vendemos, alugamos ou compartilhamos</strong> seus dados pessoais para fins de publicidade ou marketing.</p>
 
     <h2>2. Dados Processados Exclusivamente no Seu Aparelho (Locais)</h2>
-    <p>Os dados abaixo permanecem <strong>somente no armazenamento privado do seu dispositivo</strong> e <strong>não são enviados aos servidores do RiderApp</strong>:</p>
+    <p>Os dados abaixo são processados e permanecem <strong>somente no armazenamento privado do seu dispositivo</strong>, <strong>não sendo enviados aos servidores do RiderApp</strong>:</p>
     <ul>
-      <li><strong>Metas financeiras, veículos e preferências:</strong> custos de combustível, ganhos mínimos desejados (R$/km e R$/h), bairros/cidades configurados e endereço residencial do "Modo Direção Casa".</li>
-      <li><strong>Histórico local de ofertas e corridas:</strong> registros exibidos nos seus relatórios dentro do app.</li>
-      <li><strong>Logo/Foto personalizada (opcional):</strong> caso você escolha uma imagem da galeria ou câmera para personalizar o topo do aplicativo, ela é copiada apenas para a pasta interna privada do app no seu celular.</li>
-      <li><strong>Localização aproximada (<code>ACCESS_COARSE_LOCATION</code>):</strong> utilizada apenas localmente no aparelho, quando autorizada por você, para auxiliar no cálculo de direção ("Modo Direção Casa") e sugestão de cidade base. Suas coordenadas não são enviadas para nossos servidores.</li>
+      <li><strong>Leitura visual de ofertas em tempo real:</strong> imagens temporárias de captura de tela e textos processados localmente pela Acessibilidade e pelo OCR offline (Google ML Kit) para calcular <code>R$/km</code> e <code>R$/h</code>.</li>
+      <li><strong>Histórico local de ofertas e corridas avaliadas:</strong> registros diários de corridas e ofertas exibidos nos relatórios financeiros dentro do aplicativo no seu celular.</li>
+      <li><strong>Logo/Foto personalizada (opcional):</strong> caso você escolha uma imagem da galeria ou câmera para personalizar o topo do aplicativo, ela fica salva apenas na pasta interna privada do app no seu celular.</li>
+      <li><strong>Localização aproximada (<code>ACCESS_COARSE_LOCATION</code> / GPS local):</strong> utilizada apenas localmente no aparelho, quando autorizada por você, para auxiliar no cálculo de direção ("Modo Direção Casa") e sugestão de cidade base. Suas coordenadas de deslocamento não são enviadas para nossos servidores.</li>
     </ul>
 
     <h2>3. Divulgação sobre o Uso da API de Acessibilidade (<code>AccessibilityService</code>)</h2>
@@ -160,9 +166,12 @@
       <li><strong>Ignorar otimizações de bateria:</strong> evita que o sistema operacional encerre o assistente enquanto o motorista está trabalhando.</li>
     </ul>
 
-    <h2>5. Segurança e Armazenamento dos Dados</h2>
+    <h2>5. Segurança, Controle de Acesso e Auditoria</h2>
     <p>
-      Toda comunicação entre o RiderApp e os servidores do Supabase e RevenueCat é protegida por criptografia em trânsito (<strong>HTTPS/TLS</strong>). O acesso ao banco de dados é protegido por políticas de segurança em nível de linha (<strong>Row Level Security — RLS</strong>), garantindo que cada usuário acesse apenas o próprio perfil.
+      Toda comunicação entre o RiderApp e os servidores do Supabase e RevenueCat é protegida por criptografia em trânsito (<strong>HTTPS/TLS</strong>). O acesso ao banco de dados é protegido por políticas de segurança em nível de linha (<strong>Row Level Security — RLS</strong>), garantindo que cada motorista acesse apenas o próprio perfil.
+    </p>
+    <p>
+      Operações administrativas de suporte e conformidade (como aplicação de vouchers promocionais, concessão de dias de cortesia, bloqueio por violação de termos ou processamento de exclusão de conta) são restritas exclusivamente a operadores autenticados e autorizados (perfis de <strong>Administração</strong> e <strong>Auditoria</strong>) e registradas automaticamente em trilha de auditoria interna imutável (contendo operador responsável, data/hora e resumo da ação), em conformidade com os princípios de segurança, prevenção à fraude e responsabilização da LGPD (arts. 6º, 37 e 46).
     </p>
 
     <h2>6. Retenção e Exclusão de Conta e Dados</h2>
@@ -174,7 +183,7 @@
       <li><strong>Pela web:</strong> acesse nossa página dedicada de <a href="./exclusao-conta.html">Exclusão de Conta e Dados</a> ou envie um e-mail para <a href="mailto:alecsandrebr@gmail.com">alecsandrebr@gmail.com</a>.</li>
     </ul>
     <p>
-      Ao confirmar a exclusão, seus dados pessoais identificáveis (nome e e-mail) são removidos/anonimizados imediatamente em nossa base de perfil e sua conta é desativada. Registros estritamente necessários para cumprimento de obrigações legais, fiscais ou auditoria de compras da Google Play poderão ser mantidos de forma anonimizada pelo prazo legal aplicável.
+      Ao confirmar a exclusão, seu acesso é encerrado imediatamente, seus veículos sincronizados e feedbacks vinculados são removidos e seu perfil ativo tem nome e e-mail anonimizados em nossa base operacional. Registros estritamente necessários para cumprimento de obrigações legais/fiscais, auditoria de segurança contra fraudes em períodos gratuitos e histórico de transações da Google Play poderão ser conservados sob acesso restrito pelo prazo legal aplicável, nos termos do art. 16 da LGPD.
     </p>
 
     <h2>7. Público-Alvo (Maiores de 18 Anos)</h2>
